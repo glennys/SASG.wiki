@@ -7,5 +7,5 @@ Cada 3 dias o semanalmente se deben ejecutar las actualizaciones del sistema don
 Para borrar la cahe del pc colocamos en terminal:
       **free -m**
 luego colocamos
-      **echo 1 > /proc/sys/vm/drop_caches**
+      echo 1 > /proc/sys/vm/drop_caches
 
