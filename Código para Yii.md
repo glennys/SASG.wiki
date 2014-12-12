@@ -141,10 +141,13 @@ Una regla puede tener los siguientes parámetros:
 actions: especifica qué acciones aplican para la regla. Debe ser un arreglo con los IDs de las acciones. La comparación no diferencia entre mayúsculas y minúsculas.
 controllers: especifica qué controladores aplican para la regla. Debe ser un arreglo con los IDs de los controladores. La comparación no diferencia entre mayúsculas y minúsculas.
 users: especifica para cuáles usuarios aplica la regla. El nombre del usuario es usado para la comparación. La comparación sí diferencia mayúsculas de minúsculas. Tres caracteres especiales pueden ser utilizados aquí:
+
 *: cualquier usuario, incluyendo usuarios anónimos y usuarios autenticados.
 ?: usuarios anónimos.
 @: usuarios autenticados.
+
 roles: especifica cuáles roles aplican para la regla. El uso de esta opción se hace necesaria cuando el control se basa en roles (RBAC).
+
 ips: especifica las direcciones IP del cliente que deben aplicarse a la regla.
 verbs: especifica el tipo de pedido (ejemplo: GET, POST) que aplica para la regla. La comparación no diferencia entre mayúsculas y minúsculas.
 expression: especifica una expresión PHP que debe ser evaluada para aplicar la regla. En la expresión, se puede usar la variable $user para hacer referencia a Yii::app()->user.
