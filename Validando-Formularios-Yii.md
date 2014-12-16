@@ -7,21 +7,27 @@ return array( );
 La validación mas obvia es la de hacer tu campo obligatorio:
 
 array('nombre, correo, edad', 'required'),
+
 También puedes especificar que el valor sea numero, incluso entero:
 
 array('monto', 'numerical', 'integerOnly'=>true),
+
 Para cadenas podemos restringir la longitud:
 
 array('name','length','min'=>6, 'max'=>40),
+
 Otra validación valiosa es para los correos electrónicos:
 
 array('userEmail', 'email'),
+
 o para enlaces:
 
 array('link', 'url'),
+
 Si queremos validar que un campo sea único en la base de datos colocamos lo siguiente:
 
 array('campo', 'unique', 'attributeName'=>'NombreModelo.dato'),
+
 <pre>
 Para comparar dos campos del mismo formulario es así:
 
