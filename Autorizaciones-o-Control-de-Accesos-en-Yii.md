@@ -11,13 +11,13 @@ Recordemos que la ruta de nuestros controladores es:
 
 y la función filters() será algo como esto:
 
-public function filters()
-{
- return array(
-  'accessControl', // perform access control for CRUD operations
-  'postOnly + delete', // we only allow deletion via POST request
- );
-}
+   public function filters()
+   {
+   return array(
+   'accessControl', // perform access control for CRUD operations
+   'postOnly + delete', // we only allow deletion via POST request
+   );
+   }
 
 Comentario 1
 La línea 'postOnly + delete' es posible que no exista en algunas versiones más antiguas de Yii. Lo que hace es validar que la eliminación de registros se haga vía POST y no GET. Este tipo de validación también existe en versiones anteriores de Yii, solo que se la realiza en la misma acción del controlador.
