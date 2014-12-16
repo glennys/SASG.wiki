@@ -1,0 +1,3 @@
+Muchas veces necesitamos enviar un email que contiene una plantilla HTML completa, para hacer esto podemos usar el mismo render() con el que desplegamos la vista pero cambiando su tercer parámetro a ‘true’ (por defecto ‘false’) para que en vez de desplegar la vista, la retorne para poderla almacenar su contenido en una variable y así poderla asignar al cuerpo del email, por ejemplo:
+
+$mail->Body = $this->render(‘emailConfirmation’,array(),true);
