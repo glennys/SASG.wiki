@@ -164,3 +164,34 @@ Para este caso, se evalúa la expresión Usuario::access() y dependiendo de su r
 
 En el modelo Usuario, existe un método access, el cual recibe cómo parámetros el id del usuario, el id del controlador y el id de la acción. Con estos parámetros, se puede, por ejemplo, validar contra una tabla en la base de datos, qué usuarios pueden ejecutar o no cada una de las acciones para cada uno de los controladores.
 
+### VALIDANDO LOS FORMULARIOS
+
+Si queremos validar nuestros campos lo hacemos en el método rules() del modelo en cuestión:
+
+public function rules()
+{
+return array( );
+}
+La validación mas obvia es la de hacer tu campo obligatorio:
+
+array('nombre, correo, edad', 'required'),
+También puedes especificar que el valor sea numero, incluso entero:
+
+array('monto', 'numerical', 'integerOnly'=>true),
+Para cadenas podemos restringir la longitud:
+
+array('name','length','min'=>6, 'max'=>40),
+Otra validación valiosa es para los correos electrónicos:
+
+array('userEmail', 'email'),
+o para enlaces:
+
+array('link', 'url'),
+Si queremos validar que un campo sea único en la base de datos colocamos lo siguiente:
+
+array('campo', 'unique', 'attributeName'=>'NombreModelo.dato'),
+<pre>
+Para comparar dos campos del mismo formulario es así:
+
+array('monto_auditado','compare','compareAttribute'=>'monto_contratado','operator'=>'<=','message'=>'El
+Monto Auditado debe ser un numero menor o igual al monto contratado'),
