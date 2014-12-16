@@ -78,10 +78,9 @@ expression: especifica una expresión PHP que debe ser evaluada para aplicar la 
 
 Un ejemplo utilizando el parámetro expression:
 
-array('allow', 
- 'actions'=>array('index','view','create','update','admin','delete'),
- 'users'=>array('@'),
- 'expression'=> "Usuario::access(Yii::app()->getSession()->get('idusuario'), Yii::app()->controller->id, Yii::app()->controller->action->id)",
+array('allow','actions'=>
+array('index','view','create','update','admin','delete'),'users'=>
+array('@'),'expression'=> "Usuario::access(Yii::app()->getSession()->get('idusuario'), Yii::app()->controller->id, Yii::app()->controller->action->id)",
 ),
 
 Para este caso, se evalúa la expresión Usuario::access() y dependiendo de su resultado, se aplica la regla. Además, se aplica a aquellos usuarios autenticados.
