@@ -73,9 +73,7 @@
         ), 
 
 
-### Autorizaciones o Control de Accesos en Yii
 
-****************
 
 ### VALIDANDO LOS FORMULARIOS
 
