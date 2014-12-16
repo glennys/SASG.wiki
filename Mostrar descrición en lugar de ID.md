@@ -41,7 +41,7 @@
 	</div>
 
 
-### Para mostrar descricion en lugar de ID de la _view.php
+### Descripción en lugar de ID de la _view.php
 
 
 <b><?php echo CHtml::encode($data->getAttributeLabel('id_tipo_auditoria')); ?>:</b>
@@ -49,7 +49,7 @@
 	<br />
 
 
-### Para mostrar descripcio en lugar del ID en el widgets de la view
+### Descripción en lugar del ID en el widgets de la view
 
 
 //'id_tipo_auditoria',
@@ -58,11 +58,12 @@
    'value'=>$model->idTipoAuditoria->descripcion,
         ),
 
+**idTipoAuditoria** : es tomado del modelo del archivo el la función de las relaciones
 
 
 
 
-### Para mostrar descripción en lugar del ID en el widgets del admin
+### Descripción en lugar del ID en el widgets del admin
 
 
 //'id_tipo_auditoria',
