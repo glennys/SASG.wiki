@@ -4,8 +4,6 @@ Nota: Comenzando desde la versión 1.0.1, podemos usar AR relacional aún si no 
 
 Por sencillez, usamos el esquema de la base de datos mostrado en el siguiente diagrama entidad-relacion (ER) para ilustrar ejemplos en esta sección.
 
-Diagrama ER
-Diagrama ER
 Información: El soporte para la clave foránea varía en diferentes DBMS.
 
 SQLite no soporta claves foráneas, pero podemos todavía declararlas cuando creamos las tablas. AR puede aprovechar estas declataciones para soportar correctamente las consultas relacionales.
@@ -29,11 +27,15 @@ Antes de usar AR para ejecutar consultas relacionales, necesitamos darle conocer
 
 La relación entre dos clases AR está directamente asociada con la relación entre las tablas de la base de datos representadas por esas clases. Desde el punto de vista de la base de datos, una relación entre dos tablas A y B tiene tres tipos: uno-a-muchos (ej.: User y Post), uno-a-uno (ej.: User y Profile) y muchos-a-muchos (ej.: Category y Post). En AR, hay cuatro tipo de relaciones:
 
+BELONGS_TO: Si la relación entre la tabla A y B es uno-a-muchos, entonces B pertenece a A: por consiguiente, B contiene una llave foranea de A. HAS_MANY: Si la relación entre la tabla A y B es uno-a-muchos, entonces A tiene muchos B; por consiguiente, B contiene una llave foranea de A (el concepto es igual al anterior pero la referencia es al contrario, se usa para necesidades diferentes). HAS_ONE: Este es un caso especial de HAS_MANY donde A tiene a lo sumo un B; de igual forma B debe tener una llave foranea de A. MANY_MANY: Corresponde a la relación muchos-a-muchos en la base de datos Una tabla asociativa es necesaria para romper una relación muchos-a-muchos en relaciones uno-a-muchos, ya que la mayoría de los DBMS no soportan directamente la relación muchos-a-muchos. Declarar relaciones en AR involucra sobreescribir el método relations() de CActiveRecord. El método devuelve un arreglo de configuraciones de relaciones. Cada elemento del arreglo representa una sola relación con el siguiente formato: - See more at: http://collectioncode.com/frameworks_php/relaciones-en-yii-framework/#sthash.TtYIYJZS.dpuf
+
 BELONGS_TO: si la relación entre la tabla A y B es uno-a-muchos, entonces B pertenece a A (ej.: Post pertenece a User);
 HAS_MANY: si la relación entre la tabla A y B es uno-a-muchos, entonces A tiene muchos B (ej.: User tiene muchos Post);
 HAS_ONE: este es un caso especial de HAS_MANY donde A tiene a lo sumo un B (ej.: User tiene a lo sumo un Profile);
 MANY_MANY: corresponde a la relación muchos-a-muchos en la base de datos Una tabla asociativa es necesaria para romper una relación muchos-a-muchos en relaciones uno-a-muchos, ya que la mayoría de los DBMS no soportan directamente la relación muchos-a-muchos. En nuestro esquema de la base de datos de ejemplo, la tabla PostCategory sirve para este propósito. En terminología AR, podemos explicar MANY_MANY como la combinación de BELONGS_TO y HAS_MANY. Por ejemplo, Post pertenece a muchas Category y Category tiene muchos Post.
-Declarar relaciones en AR involucra sobreescribir el método relations() de CActiveRecord. El método devuelve un arreglo de configuraciones de relaciones. Cada elemento del arreglo representa una sola relación con el siguiente formato:
+Declarar relaciones en AR involucra sobreescribir el método relations() de CActiveRecord. El método devuelve un arreglo de configuraciones de relaciones. Cada elemento del arreglo representa una sola relación con el 
+
+siguiente formato:
 
 'VarName'=>array('RelationType', 'ClassName', 'ForeignKey', ...additional options)
 donde VarName es el nombre de la relación; RelationType especifica el tipo de relación, que puede ser una de las cuatro constantes: self::BELONGS_TO, self::HAS_ONE, self::HAS_MANY y self::MANY_MANY; ClassName es el nombre de la clase relacionada a ésta clase AR; y ForeignKey especifica la(s) clave(s) foránea(s) involucrada(s) en la relación. Pueden ser especificadas opciones adicionales al finad de cada relación (será descripto luego).
